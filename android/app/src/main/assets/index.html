@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>견과류 포장하기</title>
+  <meta name="theme-color" content="#FF8A3D">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Round&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app-container" class="app-container landscape">
+    
+    <!-- Top Global Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button id="btn-home" class="header-btn" title="처음으로" style="display:none;">
+          <span class="icon">🏠</span> <span class="btn-text">처음으로</span>
+        </button>
+      </div>
+      <div class="header-center">
+        <h1 id="header-title" class="header-title">🥜 견과류 포장하기</h1>
+      </div>
+      <div class="header-right">
+        <button id="btn-sound" class="header-btn sound-btn" title="음성 안내">
+          <span id="sound-icon" class="icon">🔊</span>
+        </button>
+        <button id="btn-replay-tts" class="header-btn replay-btn" title="다시 듣기">
+          <span class="icon">🗣️</span> <span class="btn-text">다시듣기</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area with Steps -->
+    <main class="main-content">
+
+      <!-- ================= 0. Intro Screen ================= -->
+      <section id="screen-intro" class="screen active">
+        <div class="intro-card">
+          <div class="intro-visual">
+            <div class="intro-nut-banner">
+              <div class="nut-item float-1">🌰</div>
+              <div class="nut-item float-2">🥜</div>
+              <div class="nut-item float-3">🍌</div>
+              <div class="nut-item float-4">✨</div>
+            </div>
+            <div class="intro-pouch-preview">
+              <img src="assets/ref_photo.png" alt="견과류 완성 포장" class="intro-ref-img">
+            </div>
+          </div>
+          <div class="intro-texts">
+            <h2 class="intro-title">견과류 포장하기</h2>
+            <p class="intro-desc">신선하고 맛있는 견과류를 차례대로 예쁘게 포장해 보아요!</p>
+            <div class="step-summary-chips">
+              <span class="chip">1. 견과류 담기</span>
+              <span class="chip">2. 지퍼 잠그기</span>
+              <span class="chip">3. 기계 누르기</span>
+              <span class="chip">4. 사진 찍기</span>
+            </div>
+            <button id="btn-start" class="btn-primary btn-huge btn-bounce">
+              <span class="btn-icon">🚀</span> 시작하기
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 1. Step 1: Nut Filling (5 Items) ================= -->
+      <section id="screen-step1" class="screen">
+        <div class="step-wrapper">
+          <!-- Top Guidance Banner -->
+          <div class="guide-banner">
+            <span class="step-badge">1단계</span>
+            <span id="step1-guide-text" class="guide-text">아몬드, 캐슈넛, 호두, 브라질너트, 바나나 칩을 한 숟가락 넣으세요.</span>
+          </div>
+
+          <!-- Progress Dots -->
+          <div class="nut-progress-dots">
+            <div class="dot-item active" data-index="0">1. 아몬드</div>
+            <div class="dot-item" data-index="1">2. 캐슈넛</div>
+            <div class="dot-item" data-index="2">3. 호두</div>
+            <div class="dot-item" data-index="3">4. 브라질너트</div>
+            <div class="dot-item" data-index="4">5. 바나나 칩</div>
+          </div>
+
+          <!-- Stage Animation Area -->
+          <div class="step1-stage">
+            <!-- Left: Nut Bowl & Spoon Animation -->
+            <div class="nut-bowl-area">
+              <div class="bowl-label" id="current-nut-name">아몬드</div>
+              <div class="bowl-container">
+                <div class="nut-bowl" id="bowl-graphic">
+                  <!-- SVG / Nut Items inside bowl will be dynamically rendered -->
+                </div>
+                <div class="spoon-animator" id="spoon-animator">
+                  <div class="spoon-graphic">🥄</div>
+                  <div class="spoon-nut" id="spoon-nut-preview">🥜</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle: Arrow Flow Indicator -->
+            <div class="flow-arrow-area">
+              <div class="flow-arrow">➡️</div>
+              <div class="flow-text">한 숟가락 쏙!</div>
+            </div>
+
+            <!-- Right: Zipper Pouch Receiving Nut -->
+            <div class="pouch-receiving-area">
+              <div class="pouch-label">포장 봉투</div>
+              <div class="pouch-wrapper" id="step1-pouch">
+                <div class="pouch-zipper-line"></div>
+                <div class="pouch-body">
+                  <div class="pouch-sticker">
+                    <div class="sticker-circle">
+                      <span class="cake-icon">🧁</span>
+                      <div class="sticker-text">i am cake</div>
+                      <div class="sticker-sub">Hand made</div>
+                    </div>
+                  </div>
+                  <!-- Accumulated Nuts inside pouch -->
+                  <div class="pouch-inside-nuts" id="pouch-inside-nuts"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="step-action-bar">
+            <button id="btn-step1-prev" class="btn-secondary" style="visibility:hidden;">
+              ◀ 이전
+            </button>
+            <div class="step-sub-status" id="step1-sub-status">아몬드 한 숟가락 넣는 중</div>
+            <button id="btn-step1-next" class="btn-primary btn-next-step">
+              다음 ▶
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. Step 2: Zipper Locking ================= -->
+      <section id="screen-step2" class="screen">
+        <div class="step-wrapper">
+          <div class="guide-banner">
+            <span class="step-badge">2단계</span>
+            <span class="guide-text highlight-text">꾹꾹 눌러서 지퍼를 잠궈요</span>
+          </div>
+
+          <div class="step2-stage">
+            <div class="zipper-interactive-box">
+              <div class="zipper-guide-callout">
+                <span class="press-sound-badge">꾹! 꾹! 꾹!</span>
+                <span>손가락으로 윗부분을 꼼꼼히 닫아주세요</span>
+              </div>
+
+              <!-- Zipper Pouch Detailed Visualization -->
+              <div class="large-zipper-pouch">
+                <!-- Top Zipper Track -->
+                <div class="zipper-track" id="zipper-track">
+                  <div class="zipper-line-teeth"></div>
+                  <!-- Animated Pressing Hand / Finger -->
+                  <div class="pressing-hand-anim" id="pressing-hand">
+                    <div class="hand-icon">👉</div>
+                    <div class="press-wave"></div>
+                  </div>
+                  <div class="zipper-locked-overlay" id="zipper-locked-overlay"></div>
+                </div>
+
+                <!-- Bag Body -->
+                <div class="large-pouch-body">
+                  <div class="pouch-sticker">
+                    <div class="sticker-circle">
+                      <span class="cake-icon">🧁</span>
+                      <div class="sticker-text">i am cake</div>
+                      <div class="sticker-sub">Hand made</div>
+                    </div>
+                  </div>
+                  <div class="pouch-full-nuts">
+                    <span>🥜</span><span>🌰</span><span>🍌</span><span>🥜</span><span>🌰</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-action-bar">
+            <button id="btn-step2-prev" class="btn-secondary">◀ 이전</button>
+            <div class="motion-hint">손가락이 꾹꾹 누르는 동작을 보며 따라 해보세요!</div>
+            <button id="btn-step2-done" class="btn-primary btn-bounce btn-highlight">
+              ✨ 완성했어요
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. Step 3: Heat Sealing Machine ================= -->
+      <section id="screen-step3" class="screen">
+        <div class="step-wrapper">
+          <div class="guide-banner">
+            <span class="step-badge">3단계</span>
+            <span class="guide-text highlight-text">포장 기계로 포장지를 꾹 눌러요</span>
+          </div>
+
+          <div class="step3-stage">
+            <div class="machine-interactive-box">
+              <div class="machine-container">
+                <!-- Sealing Machine Structure -->
+                <div class="sealer-machine">
+                  <!-- Top Pressing Lever / Bar (Animated Down & Up) -->
+                  <div class="sealer-top-lever" id="sealer-top-lever">
+                    <div class="lever-handle"></div>
+                    <div class="lever-press-bar">
+                      <div class="heat-glow"></div>
+                    </div>
+                  </div>
+
+                  <!-- Bag Insert Slot & Positioned Pouch -->
+                  <div class="sealer-slot">
+                    <div class="sealed-pouch-target">
+                      <div class="seal-line-sparkle" id="seal-sparkle">⚡ 띠링! 밀봉 중 ⚡</div>
+                      <div class="target-pouch-mini">
+                        <div class="mini-zipper-top"></div>
+                        <div class="mini-body">
+                          <div class="mini-sticker">🧁</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Sealer Base & Status LED -->
+                  <div class="sealer-base">
+                    <div class="sealer-brand">HEAT SEALER PRO</div>
+                    <div class="sealer-leds">
+                      <span class="led red"></span>
+                      <span class="led green active-pulse"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-action-bar">
+            <button id="btn-step3-prev" class="btn-secondary">◀ 이전</button>
+            <div class="motion-hint">포장 기계가 윗부분을 꾹 눌러 단단히 밀봉해요!</div>
+            <button id="btn-step3-done" class="btn-primary btn-bounce btn-highlight">
+              ✨ 완성했어요
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. Step 4: Camera Verification ================= -->
+      <section id="screen-step4" class="screen">
+        <div class="step-wrapper">
+          <div class="guide-banner">
+            <span class="step-badge">마지막 단계</span>
+            <span class="guide-text">완성한 견과류 포장지를 카메라에 비추고 사진을 찍어보세요!</span>
+          </div>
+
+          <div class="step4-camera-stage">
+            <!-- Left Side: Camera Live View & Viewfinder -->
+            <div class="camera-panel">
+              <div class="viewfinder-container">
+                <video id="camera-video" autoplay playsinline muted></video>
+                <canvas id="camera-canvas" style="display:none;"></canvas>
+                
+                <!-- Viewfinder Guide Overlay -->
+                <div class="viewfinder-overlay">
+                  <div class="guide-pouch-box">
+                    <div class="guide-top-seal-line">지퍼 & 실링 라인</div>
+                    <div class="guide-center-circle">
+                      <span>🧁</span>
+                      <span>스티커 위치</span>
+                    </div>
+                    <div class="guide-bottom-nuts">견과류 내용물</div>
+                  </div>
+                  <div class="guide-instruction-badge">네모 박스 안에 봉투를 맞춰주세요</div>
+                </div>
+
+                <!-- Camera Switch / Fallback Upload Button -->
+                <div class="camera-controls-overlay">
+                  <button id="btn-switch-cam" class="btn-icon-round" title="카메라 전환">🔄</button>
+                  <label for="cam-file-input" class="btn-icon-round file-upload-label" title="사진 파일 불러오기">📁</label>
+                  <input type="file" id="cam-file-input" accept="image/*" capture="environment" style="display:none;">
+                </div>
+              </div>
+
+              <!-- Snap Button -->
+              <div class="snap-action-bar">
+                <button id="btn-snap" class="btn-primary btn-snap btn-huge">
+                  <span class="cam-icon">📸</span> 사진 찍기
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Side: Model Target Comparison Reference Preview -->
+            <div class="model-reference-panel">
+              <div class="ref-panel-header">
+                <span class="badge-target">🎯 목표 완성 모습</span>
+              </div>
+              <div class="ref-img-box">
+                <img src="assets/ref_photo.png" alt="기준 완성 견과류 포장" class="model-ref-photo">
+              </div>
+              <div class="ref-check-points">
+                <div class="check-point">✔ 1. 지퍼가 꾹 잠겼나요?</div>
+                <div class="check-point">✔ 2. 기계로 실링 되었나요?</div>
+                <div class="check-point">✔ 3. 스티커가 가운데 있나요?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. Result Screen (Success) ================= -->
+      <section id="screen-result-success" class="screen">
+        <div class="result-modal-card success-card">
+          <div class="confetti-container" id="confetti-holder"></div>
+          <div class="result-badge-anim">🎉</div>
+          <h2 class="result-title success-text">잘했어요^^</h2>
+          <p class="result-sub-text">모든 과정을 완벽하게 성공했습니다! 멋진 견과류 포장이 완성되었어요!</p>
+          
+          <div class="result-photo-compare single">
+            <div class="compare-box">
+              <span class="box-tag">내가 완성한 견과류 팩</span>
+              <img id="success-captured-img" src="" alt="촬영 사진" class="captured-preview">
+            </div>
+          </div>
+
+          <div class="result-buttons">
+            <button id="btn-restart" class="btn-primary btn-huge btn-bounce">
+              🔄 처음부터 다시하기
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. Result Screen (Retry / Failure) ================= -->
+      <section id="screen-result-fail" class="screen">
+        <div class="result-modal-card fail-card">
+          <div class="result-badge-anim">🤔</div>
+          <h2 class="result-title fail-text">아쉬워요 다시 해볼까요?</h2>
+          <p class="result-sub-text">포장 상태를 다시 점검해 보아요. 힌트를 누르면 다른 부분을 확인할 수 있어요!</p>
+
+          <div class="result-photo-compare dual">
+            <div class="compare-box">
+              <span class="box-tag user-tag">내가 찍은 사진</span>
+              <img id="fail-captured-img" src="" alt="촬영 사진" class="captured-preview">
+            </div>
+            <div class="compare-box">
+              <span class="box-tag target-tag">정답 모범 사진</span>
+              <img src="assets/ref_photo.png" alt="정답 사진" class="captured-preview">
+            </div>
+          </div>
+
+          <div class="result-buttons dual-btn-row">
+            <button id="btn-show-hint" class="btn-hint btn-huge">
+              <span class="icon">🔍</span> 힌트
+            </button>
+            <button id="btn-retake" class="btn-primary btn-huge">
+              <span class="icon">📸</span> 다시 찍기
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= Hint Overlay Modal ================= -->
+    <div id="hint-modal" class="modal-overlay" style="display:none;">
+      <div class="modal-card hint-card">
+        <div class="modal-header">
+          <h3 class="modal-title">🔍 어느 부분이 다른지 확인해 보아요!</h3>
+          <button id="btn-close-hint" class="btn-close">&times;</button>
+        </div>
+
+        <div class="modal-body hint-body">
+          <div class="hint-compare-container">
+            <!-- Left: User photo with highlights -->
+            <div class="hint-photo-col">
+              <div class="photo-title user">내 사진 점검</div>
+              <div class="hint-img-wrapper" id="user-hint-wrapper">
+                <img id="hint-user-img" src="" alt="내 사진">
+                <!-- Highlight difference markers -->
+                <div class="hint-marker marker-zipper pulse-marker" title="지퍼와 실링선을 확인해요!">
+                  <span class="marker-pin">1</span>
+                  <span class="marker-label">지퍼/실링 확인</span>
+                </div>
+                <div class="hint-marker marker-sticker pulse-marker" title="가운데 스티커를 확인해요!">
+                  <span class="marker-pin">2</span>
+                  <span class="marker-label">스티커 위치</span>
+                </div>
+                <div class="hint-marker marker-nuts pulse-marker" title="견과류 내용물 확인!">
+                  <span class="marker-pin">3</span>
+                  <span class="marker-label">5종 견과류</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Correct Reference photo -->
+            <div class="hint-photo-col">
+              <div class="photo-title target">정답 모범 사진</div>
+              <div class="hint-img-wrapper">
+                <img src="assets/ref_photo.png" alt="정답 사진">
+                <div class="hint-marker marker-zipper correct-marker">
+                  <span class="marker-pin">✔</span>
+                  <span class="marker-label">지퍼 꾹 & 실링 완료</span>
+                </div>
+                <div class="hint-marker marker-sticker correct-marker">
+                  <span class="marker-pin">✔</span>
+                  <span class="marker-label">스티커 중앙 부착</span>
+                </div>
+                <div class="hint-marker marker-nuts correct-marker">
+                  <span class="marker-pin">✔</span>
+                  <span class="marker-label">5가지 고루 채움</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hint Explanation Checklist -->
+          <div class="hint-checklist-box">
+            <div class="hint-check-row">
+              <span class="check-num">1</span>
+              <div class="check-desc">
+                <strong>지퍼와 실링선:</strong> 윗부분 지퍼가 꾹 눌러져 틈 없이 닫혔는지, 실링 기계로 단단히 눌렸는지 확인해 보세요.
+              </div>
+            </div>
+            <div class="hint-check-row">
+              <span class="check-num">2</span>
+              <div class="check-desc">
+                <strong>가운데 스티커 라벨:</strong> 'i am cake' 원형 스티커가 포장지 앞면 가운데에 예쁘게 붙어 있는지 확인해 보세요.
+              </div>
+            </div>
+            <div class="hint-check-row">
+              <span class="check-num">3</span>
+              <div class="check-desc">
+                <strong>5가지 견과류:</strong> 아몬드, 캐슈넛, 호두, 브라질너트, 바나나칩이 골고루 들어있는지 확인해 보세요.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-hint-retake-action" class="btn-primary btn-huge">
+            📸 이제 다시 찍어볼게요!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Teacher/Admin Mode Toggle (Bottom Right Corner) -->
+    <div class="admin-test-toggle" id="admin-panel">
+      <span>검증 모드:</span>
+      <button id="btn-force-pass" class="btn-mini">무조건 합격</button>
+      <button id="btn-force-fail" class="btn-mini">무조건 힌트(불일치)</button>
+      <button id="btn-auto-detect" class="btn-mini active">자동 판별</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

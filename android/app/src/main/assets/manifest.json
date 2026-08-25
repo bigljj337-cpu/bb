@@ -1,0 +1,17 @@
+{
+  "name": "견과류 포장하기",
+  "short_name": "견과류포장",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FFF3E6",
+  "theme_color": "#FF8A3D",
+  "icons": [
+    {
+      "src": "assets/ref_photo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
